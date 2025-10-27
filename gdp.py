@@ -99,8 +99,12 @@ if show_data:
     )
 
     fig, ax = plt.subplots(figsize=(10, 6))
-    sns.barplot(data=top_latest, x="GDP", y="Country Name", palette="viridis", ax=ax)
+    top_latest = top_latest.sort_values("GDP", ascending=True)
+    ax.hlines(y=top_latest["Country Name"], xmin=0, xmax=top_latest["GDP"], color="skyblue", linewidth=3)
+    ax.plot(top_latest["GDP"], top_latest["Country Name"], "o", color="navy")
     plt.title(f"Top 10 Economies in {latest_year}")
+    plt.xlabel("GDP (current US$)")
+    plt.ylabel("Country")
     st.pyplot(fig)
 
 
@@ -123,15 +127,9 @@ if show_data:
         top_growth = growth_df.sort_values(by="CAGR (%)", ascending=False).head(10)
 
         fig, ax = plt.subplots(figsize=(10, 6))
-        sns.barplot(
-            data=top_growth.reset_index(),
-            x="CAGR (%)",
-            y="index",
-            hue="index",
-            palette="mako",
-            legend=False,
-            ax=ax
-        )
+        top_growth = top_growth.sort_values("CAGR (%)", ascending=True)
+        ax.hlines(y=top_growth.index, xmin=0, xmax=top_growth["CAGR (%)"], color="lightgreen", linewidth=3)
+        ax.plot(top_growth["CAGR (%)"], top_growth.index, "o", color="darkgreen")
         plt.title("Top 10 Fastest Growing Economies (1960–2021)")
         plt.xlabel("CAGR (%)")
         plt.ylabel("Country")
@@ -140,6 +138,4 @@ if show_data:
         st.info("Not enough data to calculate growth rates for the selected countries.")
 else:
     st.info("Select countries, years, and click **Show Data & Visualizations** to begin.")
-
-
 
